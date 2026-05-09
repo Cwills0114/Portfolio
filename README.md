@@ -16,3 +16,9 @@ The main content displays an overview of the project, what it completed, and wha
 - [ ] Contact me 
     - [ ] Footer
     - [ ] Socials
+
+# Development
+```
+npm run dev
+```
+

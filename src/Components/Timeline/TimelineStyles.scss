@@ -1,0 +1,192 @@
+.timeline-container {
+    height: 48px;
+    position: relative;
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.timeine-track {
+    position: relative;
+
+    width: 100%;
+    height: 72px;
+
+    border-radius: 14px;
+
+    background: linear-gradient(to bottom, #23262d 0%, #1c1f26 100%);
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.03),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* subtle center timeline line */
+.timeline-track::before {
+    content: '';
+
+    position: absolute;
+    top: 50%;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    transform: translateY(-50%);
+
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* PLAYHEAD */
+.timeline-playhead {
+    position: absolute;
+    top: 0;
+
+    width: 2px;
+    height: 100%;
+
+    background: #7dd3fc;
+
+    transform: translateX(-50%);
+
+    z-index: 20;
+
+    pointer-events: none;
+
+    box-shadow:
+        0 0 10px rgba(125, 211, 252, 0.7),
+        0 0 24px rgba(125, 211, 252, 0.35);
+}
+
+/* playhead top knob */
+.timeline-playhead::before {
+    content: '';
+
+    position: absolute;
+    top: 16px;
+    left: 50%;
+
+    width: 12px;
+    height: 12px;
+
+    transform: translateX(-50%);
+
+    border-radius: 999px;
+
+    background: #bae6fd;
+
+    border: 2px solid #38bdf8;
+
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+}
+
+/* ITEM */
+.item {
+    position: absolute;
+
+    top: 50%;
+    transform: translateY(-50%);
+
+    height: 28px;
+    min-width: 80px;
+
+    border-radius: 8px;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    transition:
+        transform 120ms ease,
+        box-shadow 120ms ease,
+        background 120ms ease;
+
+    & __hover {
+        position: absolute;
+        background-color: red;
+        width: 10px;
+        height: 10px;
+    }
+}
+
+/* hover */
+.item:hover {
+    transform: translateY(-50%) scale(1.02);
+
+    background: linear-gradient(to bottom, #7c83ff 0%, #5b52ff 100%);
+}
+
+/* optional item label */
+.item::after {
+    content: attr(data-label);
+
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 10px;
+
+    color: #eef2ff;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.timeline-popover {
+    position: fixed;
+
+    z-index: 9999;
+
+    pointer-events: none;
+
+    /* transform: translate(0px, 0px); */
+
+    padding: 10px 12px;
+
+    border-radius: 12px;
+
+    background: rgba(20, 22, 28, 0.85);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    backdrop-filter: blur(14px);
+
+    color: white;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.popover-title {
+    font-size: 13px;
+    font-weight: 700;
+
+    margin-bottom: 6px;
+}
+
+.popover-date {
+    font-size: 12px;
+
+    color: rgba(255, 255, 255, 0.7);
+}

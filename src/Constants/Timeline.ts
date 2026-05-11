@@ -54,7 +54,7 @@ export const items: Array<TimelineItem> = [
         startDate: new Date(2020, 8, 1),
         endDate: new Date(2021, 4, 1),
         hoverText: 'TEST HOVER 1',
-        content: 'test 1',
+        content: '',
     },
     {
         id: 1,

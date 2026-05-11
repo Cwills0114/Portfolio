@@ -3,5 +3,5 @@ export interface TimelineItem {
     startDate: Date;
     endDate: Date;
     hoverText: string;
-    content: string;
+    content: React.Component;
 }

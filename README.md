@@ -21,4 +21,8 @@ The main content displays an overview of the project, what it completed, and wha
 ```
 npm run dev
 ```
-
+# Colour scheme
+000B58
+003161
+006A67
+FFF4B7

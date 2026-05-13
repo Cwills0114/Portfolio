@@ -8,7 +8,7 @@ function App() {
     const [activeItem, setActiveItem] = useState<TimelineItem | undefined | null>(null);
     return (
         <>
-            <div>
+            <div style={{ height: '83vh' }}>
                 <Header />
                 <Timeline items={items} onActiveItemChange={setActiveItem} />
                 <Content activeItem={activeItem} />
